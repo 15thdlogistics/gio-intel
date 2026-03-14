@@ -1,0 +1,33 @@
+name = "gio-intel-worker"
+main = "src/index.js"
+compatibility_date = "2026-03-12"
+
+workers_dev = true
+
+# ================================
+# D1 DATABASE
+# ================================
+
+[[d1_databases]]
+binding = "schema"
+database_name = "mission-control-db"
+database_id = "5e5798c4-17bd-4f8b-88d8-04ae0905c861"
+
+
+# ================================
+# DURABLE OBJECTS
+# ================================
+
+[durable_objects]
+bindings = [
+  { name = "MISSION_STATE", class_name = "MissionState" }
+]
+
+
+# ================================
+# MIGRATIONS (DO VERSIONING)
+# ================================
+
+[[migrations]]
+tag = "v1"
+new_classes = ["MissionState"]
